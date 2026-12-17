@@ -2,8 +2,8 @@
  * CS101 Final Exam - File 1: sort_array.cpp
  * The Logic Test: Sorting an Array
  *
- * Student Name: ________________________
- * Date: ________________________
+ * Student Name: ___Daood Ayaz________
+ * Date: ____December 17, 2026_________
  *
  * OBJECTIVE:
  * Write a program that sorts an array of 100 integers in ascending order.
@@ -44,32 +44,61 @@ int main()
 
   // TODO: Display the array BEFORE sorting
   cout << "Array before sorting:" << endl;
-  // Hint: Use a loop to print the first 10-20 elements from the numbers array
-  // Example approach: for(int i = 0; i < 10; i++) { cout << numbers[i] << " "; }
 
-  // TODO: Implement your sorting algorithm here
-  // BUBBLE SORT APPROACH:
-  // - Outer loop: goes through the array multiple times (think: how many passes do you need?)
-  // - Inner loop: compares adjacent elements (compare each pair in the array)
-  // - If elements are in wrong order, swap them
-  //
-  // THINK ABOUT:
-  // - What condition determines if two numbers are in the "wrong order"?
-  // - How do you compare element at position j with element at position j+1?
-  // - What three steps are needed to swap two values? (Hint: you need a temporary variable)
-  //
-  // STRUCTURE HINT:
-  // for(outer loop - controls how many times we pass through) {
-  //     for(inner loop - goes through comparing adjacent pairs) {
-  //         if(need to swap?) {
-  //             // perform the swap using a temp variable
-  //         }
-  //     }
-  // }
+  // I am using this method under to get the size of the array as a variable beacause then it is more re-usable.
+  // FOr example now if someone adds another number or the array changes in size the sort will still work.
 
-  // TODO: Display the array AFTER sorting
+  int numbers_within_array = sizeof(numbers) / sizeof(numbers[0]);
+  
+  for (int i = 0; i < numbers_within_array; i++) {
+   
+    cout << numbers[i] << ", ";
+
+  }
+
+  cout << "\nNow I will sort them into order." << endl;
+
+  // Start at 0 and use < numbers_withiin_array to make sure we get all of the numbers within the array and minus by 1 insuring we dont go over.
+
+
+  for (int i = 0; i < numbers_within_array - 1 ; i++) {
+    
+    for (int j = 0; j < numbers_within_array - 1; j++) {
+
+        // Use this if conditional to see if the number x in the arary is bigger then the next one
+        // If so it will move it further along the array
+
+        if (numbers[j] > numbers[j + 1]) {
+
+            // Introduce the temp varaiable and set it equal to number[j]
+
+            int temp = numbers[j];
+
+            // Set number j now equal to j+1
+
+            numbers[j] = numbers[j + 1];
+
+            // WE set j+1 equal to temp which was equal to j earlier
+
+            numbers[j + 1] = temp;
+
+        }
+    
+    }
+
+  }
+
   cout << "\nArray after sorting:" << endl;
-  // Hint: Print the first 10-20 elements to verify they're now in order (should be 1, 2, 3, ...)
+  
+
+  for (int i = 0; i < numbers_within_array; i++) {
+
+    cout << numbers[i] << ", ";
+
+  }
+
+  cout << endl;
 
   return 0;
+
 }
