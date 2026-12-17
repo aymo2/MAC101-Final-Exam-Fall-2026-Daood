@@ -33,46 +33,81 @@
  */
 
 #include <iostream>
+#include <iomanip>
 using namespace std;
 
-int main()
-{
-  // TODO: Declare variables for weight, height, and BMI
-  // Use 'double' so you can handle decimal values
-  // Hint: You'll need three double variables
+// Here we stablish the global variable as well as put the void so we can make the function since it is not within main
 
-  // TODO: Greet the user and explain what the program does
-  cout << "Welcome to the BMI Calculator!" << endl;
-  cout << "This program will calculate your Body Mass Index." << endl;
-  cout << endl;
+void bmi();
+double user_kg;
+double height;
 
-  // TODO: Ask for the user's weight in kilograms
-  // Hint: Use cout to ask the question, then cin to store the answer in your weight variable
+int main() {
+    
+    // Get the users weight which we need for the formula.
 
-  // TODO: Ask for the user's height in meters
-  // Hint: Same pattern as weight - ask with cout, capture with cin
+    cout << "Please enter your weight in KG!" << endl;
 
-  // TODO: Calculate the BMI
-  // Formula: BMI = weight / (height × height)
-  // Hint: Divide weight by height squared. Remember to use * for multiplication in C++
+    cin >> ::user_kg;
 
-  // TODO: Display the result
-  // Hint: Use cout to display a message and the bmi variable
+    // Get the users height which we need for the formula.
 
-  // BONUS TODO: Add if-else statements to tell the user their BMI category
-  // THINK ABOUT:
-  // - You need to check the bmi value against the category thresholds
-  // - Use if, else if, and else to handle the different ranges
-  // - Start with the lowest threshold (< 18.5) and work your way up
-  //
-  // STRUCTURE HINT:
-  // if(bmi is less than first threshold) {
-  //     tell user first category
-  // } else if(bmi is less than second threshold) {
-  //     tell user second category
-  // } ... continue for all categories
+    cout << "Now please enter your height in centimeters" << endl;
 
-  cout << "\nThank you for using the BMI Calculator!" << endl;
+    cin >> ::height;
 
-  return 0;
+    // We display the function bmi to the user. Inside the function we have all of the math done to calculate what the users bmi is.
+
+    bmi();
+
+    cout << "Thank you for using the BMI Calculator!" << endl;
+
+    return 0;
+
+}
+
+// Here is the function where the output in the console is decided based on the inputs of the user
+
+void bmi(){
+
+    double temp = 0;
+
+    // Math for the BMI formula:
+
+   ::height = ::height / 100;
+
+   ::height = ::height * ::height;
+
+   temp = ::user_kg / ::height;
+
+   // Display the BMI with a set percision 2 so that way you dont print a bunch of decimals and its nicely formatted for the user
+
+   cout << fixed << setprecision(2) << "Your Bmi is: " << temp << endl;
+
+   // If, else if, else conditionals to find out the persons bmi
+
+   if (temp < 18.5) {
+
+    cout << "You are classafied as underweight." << endl;
+
+   }
+
+   else if (temp > 18.5 && temp <= 24.9) {
+
+    cout << "You are classafied at a healthy weight." << endl;
+
+   }
+
+   else if (temp > 24.9 && temp <= 29.9) {
+
+   cout << "You are classafied as Overweight." << endl;
+
+   }
+
+   else {
+
+    cout << "You are classafied as Obese." << endl;
+
+   }
+
 }
